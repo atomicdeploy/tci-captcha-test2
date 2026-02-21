@@ -1,0 +1,12 @@
+{
+  "name": "tci-captcha-labeler",
+  "version": "1.0.0",
+  "description": "TCI Captcha labeling tool with computer vision for Farsi digits",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

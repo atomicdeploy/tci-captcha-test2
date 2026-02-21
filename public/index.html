@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCI Captcha Labeler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header>
+    <h1>TCI Captcha Labeler</h1>
+    <p class="subtitle">Label Farsi digit captchas to build a recognition dataset</p>
+  </header>
+
+  <!-- ═══════════════ TOP CONTROLS ═══════════════ -->
+  <section class="top-controls">
+    <button id="load-btn" class="btn btn-primary">⟳ Load New Captcha</button>
+
+    <div class="font-group">
+      <span class="label">Font:</span>
+      <label class="radio-lbl">
+        <input type="radio" name="font" value="1" checked> Font&nbsp;1
+      </label>
+      <label class="radio-lbl">
+        <input type="radio" name="font" value="2"> Font&nbsp;2
+      </label>
+      <label class="radio-lbl">
+        <input type="radio" name="font" value="3"> Font&nbsp;3
+      </label>
+    </div>
+
+    <div id="sample-count" class="sample-count" title="Hover for breakdown">Samples: 0</div>
+  </section>
+
+  <!-- ═══════════════ CANVAS AREA ═══════════════ -->
+  <section class="canvas-section">
+
+    <div class="canvas-row">
+      <span class="cv-label">Original</span>
+      <div class="canvas-box">
+        <canvas id="original-canvas" width="612" height="128"></canvas>
+        <div class="cv-placeholder" id="orig-placeholder">Click "Load New Captcha"</div>
+      </div>
+    </div>
+
+    <div class="canvas-row">
+      <span class="cv-label">Processed</span>
+      <div class="canvas-box">
+        <canvas id="processed-canvas" width="612" height="128"></canvas>
+        <div class="cv-placeholder" id="proc-placeholder">–</div>
+      </div>
+    </div>
+
+    <div class="threshold-row">
+      <label for="threshold">Threshold</label>
+      <input type="range" id="threshold" min="1" max="254" value="128">
+      <span id="threshold-value">128</span>
+      <span class="hint">(lower → more dark pixels kept)</span>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════ DETECTED SEGMENTS ═══════════════ -->
+  <section class="segments-section">
+    <h2>Detected Digit Segments
+      <span class="hint">— drag boundary lines on the canvas above to adjust</span>
+    </h2>
+    <div id="segments-container" class="segments-container">
+      No captcha loaded.
+    </div>
+  </section>
+
+  <!-- ═══════════════ LABELING PANEL ═══════════════ -->
+  <section class="labeling-section">
+
+    <div class="digit-preview">
+      <h2>Selected <span id="selected-index">–</span></h2>
+      <div class="digit-canvas-wrap">
+        <canvas id="digit-canvas" width="96" height="192"></canvas>
+      </div>
+    </div>
+
+    <div class="label-panel">
+      <h2>Label this digit</h2>
+      <div id="digit-btns" class="digit-btns"></div>
+      <p class="hint">Or press <kbd>0</kbd>–<kbd>9</kbd> on the keyboard.<br>
+         <kbd>→</kbd> / <kbd>Tab</kbd> advance to next segment; <kbd>←</kbd> goes back.</p>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════ DETECTION ═══════════════ -->
+  <section class="detection-section">
+    <h2>Automatic Detection</h2>
+    <div class="detect-row">
+      <button id="detect-btn" class="btn btn-secondary">▶ Run Detection</button>
+      <div id="detect-result" class="detect-result">–</div>
+    </div>
+    <p class="hint">
+      Detection uses average templates built from your labeled samples.
+      More samples → higher accuracy.
+    </p>
+  </section>
+
+  <!-- ═══════════════ SAMPLE MANAGEMENT ═══════════════ -->
+  <section class="samples-section">
+    <h2>Sample Management</h2>
+    <div class="sample-actions">
+      <button id="export-btn" class="btn btn-secondary">⬇ Export Samples (JSON)</button>
+      <label class="btn btn-secondary import-lbl">
+        ⬆ Import Samples (JSON)
+        <input type="file" id="import-input" accept=".json" hidden>
+      </label>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STATUS BAR ═══════════════ -->
+  <div id="status" class="status-bar">Ready.</div>
+
+</div><!-- .app -->
+
+<script src="cv.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

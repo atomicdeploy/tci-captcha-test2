@@ -1,0 +1,289 @@
+/* ── Reset & base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: #e8edf2;
+  color: #1a1a2e;
+}
+
+/* ── App shell ──────────────────────────────────────────────── */
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Card helper ────────────────────────────────────────────── */
+header,
+section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0d3b6e;
+}
+.subtitle { color: #555; font-size: .875rem; margin-top: 2px; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: filter .15s;
+}
+.btn:hover  { filter: brightness(1.08); }
+.btn:active { filter: brightness(.92); }
+
+.btn-primary   { background: #0d6efd; color: #fff; }
+.btn-secondary { background: #e0e7ef; color: #1a1a2e; }
+
+/* ── Top controls ───────────────────────────────────────────── */
+.top-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+
+.font-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.font-group .label { font-weight: 600; }
+.radio-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.radio-lbl input { cursor: pointer; }
+
+.sample-count {
+  margin-left: auto;
+  font-weight: 600;
+  color: #0d6efd;
+  cursor: help;
+}
+
+/* ── Canvas section ─────────────────────────────────────────── */
+.canvas-section { display: flex; flex-direction: column; gap: 10px; }
+
+.canvas-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.cv-label {
+  min-width: 72px;
+  font-weight: 600;
+  padding-top: 4px;
+  color: #444;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.canvas-box {
+  position: relative;
+  border: 1px solid #c8d4e0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f8fc;
+  line-height: 0;
+}
+canvas { display: block; }
+
+.cv-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: .8rem;
+  pointer-events: none;
+}
+/* hide placeholder once canvas has content */
+canvas:not([data-empty]) + .cv-placeholder { display: none; }
+
+.threshold-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+.threshold-row label { font-weight: 600; }
+#threshold { flex: 0 1 200px; cursor: pointer; }
+#threshold-value { font-weight: 700; min-width: 28px; }
+
+/* ── Segments strip ─────────────────────────────────────────── */
+.segments-section h2 { font-size: 1rem; margin-bottom: 10px; }
+.segments-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+  align-items: flex-end;
+}
+
+.seg-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 3px;
+  transition: border-color .15s, background .15s;
+}
+.seg-wrap:hover  { border-color: #a0bce8; background: #f0f5ff; }
+.seg-wrap.sel    { border-color: #e06000; background: #fff5e6; }
+
+.seg-wrap canvas { display: block; border: 1px solid #dde; }
+.seg-num {
+  font-size: .7rem;
+  font-weight: 700;
+  color: #555;
+}
+
+/* ── Labeling panel ─────────────────────────────────────────── */
+.labeling-section {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.digit-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.digit-preview h2 { font-size: 1rem; }
+
+.digit-canvas-wrap {
+  border: 2px solid #c8d4e0;
+  border-radius: 4px;
+  background: #f5f8fc;
+  min-width: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label-panel { flex: 1; }
+.label-panel h2 { font-size: 1rem; margin-bottom: 10px; }
+
+.digit-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.digit-btn {
+  width: 52px;
+  height: 52px;
+  border: 2px solid #c8d4e0;
+  border-radius: 8px;
+  background: #f0f5ff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: background .12s, border-color .12s;
+}
+.digit-btn:hover  { background: #dce9ff; border-color: #7aacef; }
+.digit-btn:active { background: #b8d4ff; }
+
+.digit-btn .dw {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.digit-btn .df {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1;
+}
+
+/* ── Detection section ──────────────────────────────────────── */
+.detection-section h2 { font-size: 1rem; margin-bottom: 10px; }
+
+.detect-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.detect-result {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #0d3b6e;
+}
+.detect-result .res-f { color: #c04000; }
+.detect-result .res-d { font-size: .8rem; font-weight: 400; color: #666; }
+
+/* ── Sample management ──────────────────────────────────────── */
+.samples-section h2 { font-size: 1rem; margin-bottom: 10px; }
+.sample-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.import-lbl { cursor: pointer; }
+
+/* ── Status bar ─────────────────────────────────────────────── */
+.status-bar {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #e8f4e8;
+  color: #1a5c1a;
+  font-size: .85rem;
+  border-left: 4px solid #3aaa3a;
+}
+.status-bar.err {
+  background: #fdecea;
+  color: #9b1c1c;
+  border-left-color: #d93025;
+}
+
+/* ── Misc ───────────────────────────────────────────────────── */
+h2 { font-size: 1.05rem; font-weight: 700; }
+.hint { color: #777; font-size: .8rem; }
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  background: #f5f5f5;
+  font-family: monospace;
+  font-size: .8rem;
+}
